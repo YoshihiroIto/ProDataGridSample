@@ -1,0 +1,51 @@
+﻿<Window x:Class="ProDataGridSample.Views.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:ProDataGridSample.ViewModels"
+        x:DataType="vm:MainWindowViewModel"
+        Title="ProDataGridSample"
+        Width="700"
+        Height="700"
+        d:DesignHeight="450"
+        d:DesignWidth="800"
+        Icon="/Assets/avalonia-logo.ico"
+        WindowStartupLocation="CenterScreen"
+        XYFocus.DownNavigationStrategy="Projection"
+        XYFocus.LeftNavigationStrategy="Projection"
+        XYFocus.NavigationModes="Enabled"
+        XYFocus.RightNavigationStrategy="Projection"
+        XYFocus.UpNavigationStrategy="Projection"
+        mc:Ignorable="d">
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+            <Button Command="{Binding UpdateDataCommand}"
+                    Content="Update" />
+        </StackPanel>
+
+        <DataGrid AutoScrollToSelectedItem="True"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="False"
+                  GridLinesVisibility="Vertical"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding Items}"
+                  SelectedItem="{Binding SelectedItem,
+                                         Mode=TwoWay}"
+                  SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="60"
+                                    Binding="{Binding Name}"
+                                    Header="Name" />
+                <DataGridTextColumn Width="Auto"
+                                    Binding="{Binding Data}"
+                                    Header="Data" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
